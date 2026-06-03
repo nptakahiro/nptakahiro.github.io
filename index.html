@@ -20,6 +20,16 @@
       --border:     #e5e5e5;
     }
 
+    [data-theme="dark"] {
+      --bg:         #0d0d0d;
+      --surface:    #161616;
+      --text:       #e8e8e8;
+      --sub:        #888888;
+      --accent:     #E07B39;
+      --accent-dim: rgba(224, 123, 57, 0.15);
+      --border:     #222222;
+    }
+
     html { scroll-behavior: smooth; }
 
     body {
@@ -62,13 +72,31 @@
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    [data-theme="dark"] nav {
+      background: rgba(13, 13, 13, 0.92);
     }
     .nav-inner {
       max-width: 760px;
       margin: 0 auto;
       padding: 0 24px;
       display: flex;
+      align-items: center;
     }
+    .nav-spacer { flex: 1; }
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      color: var(--sub);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      font-family: inherit;
+    }
+    .theme-toggle:hover { color: var(--text); border-color: var(--accent); }
     .nav-tab {
       display: inline-block;
       padding: 12px 14px;
@@ -159,6 +187,7 @@
       flex-direction: column;
       gap: 10px;
     }
+    .project-meta { font-size: 0.75rem; color: var(--sub); letter-spacing: 0.04em; }
     .project-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
     .project-desc { font-size: 0.88rem; color: var(--sub); line-height: 1.65; flex: 1; }
     .project-link {
@@ -188,7 +217,10 @@
       <a href="#about"      class="nav-tab">About</a>
       <a href="#experience" class="nav-tab">Experience</a>
       <a href="#skills"     class="nav-tab">Skills</a>
-      <a href="#projects"   class="nav-tab">Projects</a>
+      <a href="#projects"   class="nav-tab">Repositories</a>
+      <a href="#blog"       class="nav-tab">Blog</a>
+      <span class="nav-spacer"></span>
+      <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
     </div>
   </nav>
 
@@ -333,29 +365,70 @@
     </div>
   </section>
 
-  <!-- Projects -->
+  <!-- Repositories -->
   <section id="projects">
     <div class="container">
-      <h2>Projects</h2>
+      <h2>My Repositories</h2>
       <div class="project-grid">
 
         <div class="project-card">
-          <div class="project-title">Amazon Bedrock × Claude Demo</div>
+          <div class="project-meta">GitHub · May 2026</div>
+          <div class="project-title">bedrock_claude_terraform</div>
           <div class="project-desc">
-            Terraform-provisioned infrastructure for deploying Claude on AWS Bedrock.
-            Includes Lambda-based chat API, IAM setup, and modular Terraform design
-            following production best practices.
+            Terraform infrastructure for deploying Claude on AWS Bedrock.
+            Modular design with Lambda-based chat API and IAM setup following production best practices.
           </div>
-          <a href="https://github.com/nptakahiro/cc_project/tree/main/infra/bedrock_demo" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+          <a href="https://github.com/nptakahiro/bedrock_claude_terraform" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
 
         <div class="project-card">
-          <div class="project-title">Multi-Agent System Demo</div>
+          <div class="project-meta">GitHub · May 2026</div>
+          <div class="project-title">multi_agent_demo</div>
           <div class="project-desc">
             Claude Code multi-agent architecture demo with architect / implementer / tester / reviewer roles.
-            Demonstrates coordinated AI agent workflows for automated software development tasks.
+            Demonstrates coordinated AI agent workflows for automated software development.
           </div>
-          <a href="https://github.com/nptakahiro/cc_project/tree/main/claude_code/multi_agent_demo" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+          <a href="https://github.com/nptakahiro/multi_agent_demo" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-meta">GitHub · May 2026</div>
+          <div class="project-title">claude_code_practices</div>
+          <div class="project-desc">
+            Hands-on collection of Claude Code best practices. Covers agentic workflows,
+            prompt patterns, and development discipline for real-world AI-assisted coding.
+          </div>
+          <a href="https://github.com/nptakahiro/claude_code_practices" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog">
+    <div class="container">
+      <h2>Blog</h2>
+      <div class="project-grid">
+
+        <div class="project-card">
+          <div class="project-meta">Qiita · May 2026</div>
+          <div class="project-title">Disciplined Product Development with Claude Code × Superpowers While Reducing Token Usage</div>
+          <div class="project-desc">
+            How to combine Claude Code with the Superpowers plugin system to maintain development discipline
+            and keep token consumption under control in real projects.
+          </div>
+          <a href="https://qiita.com/npoptdx/items/f967cbfb291512606edb" class="project-link" target="_blank" rel="noopener">Read on Qiita →</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-meta">Qiita · May 2026</div>
+          <div class="project-title">Summary: Anthropic's "How we contain Claude across products"</div>
+          <div class="project-desc">
+            A breakdown and analysis of Anthropic's official post on how Claude's behavior
+            is scoped and contained across different products and deployment contexts.
+          </div>
+          <a href="https://qiita.com/npoptdx/items/1ae6159cd57d41f97efc" class="project-link" target="_blank" rel="noopener">Read on Qiita →</a>
         </div>
 
       </div>
@@ -371,7 +444,21 @@
 
   <script>
     const tabs = document.querySelectorAll('.nav-tab');
-    const sectionIds = ['about', 'experience', 'skills', 'projects'];
+    const btn = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved) { html.setAttribute('data-theme', saved); updateBtn(saved); }
+    btn.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateBtn(next);
+    });
+    function updateBtn(theme) {
+      btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+
+    const sectionIds = ['about', 'experience', 'skills', 'projects', 'blog'];
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
